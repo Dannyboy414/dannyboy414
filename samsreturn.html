@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Daniel's Sam's Club Express Returns case study: improving the associate experience and reducing return times.">
+  <title>Sam’s Club Express Returns — Daniel</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #333; font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+
+    .site-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: 1rem;
+      width: 100%;
+      padding: 1.25rem clamp(1.25rem, 5vw, 4rem);
+    }
+    .header-left { grid-column: 1; grid-row: 1; justify-self: start; }
+    .logo { grid-column: 2; grid-row: 1; }
+    .header-right { grid-column: 3; grid-row: 1; justify-self: end; }
+    .main-nav, .social-links { display: flex; align-items: center; }
+    .main-nav { gap: clamp(1.25rem, 3vw, 2rem); }
+    .social-links { gap: 1.25rem; }
+    .logo img { display: block; width: 28px; height: 28px; object-fit: contain; }
+    .main-nav a {
+      color: #333333;
+      font-family: Times, "Times New Roman", serif;
+      font-size: 1.125rem;
+      text-decoration: none;
+    }
+    .main-nav a.is-active { color: #000; font-weight: 700; }
+    .social-links a { display: inline-flex; color: #333; }
+    .social-links a:hover, .social-links a:focus-visible { opacity: 0.65; }
+    .social-links img { display: block; width: 20px; height: 20px; }
+
+    main { width: min(100% - 3rem, 900px); margin: clamp(3rem, 8vw, 7rem) auto 6rem; }
+    .eyebrow { margin: 0 0 0.75rem; color: #666; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    h1, h2, h3 { color: #171717; font-family: Times, "Times New Roman", serif; font-weight: 400; line-height: 1.15; }
+    h1 { max-width: 850px; margin: 0; font-size: clamp(3rem, 8vw, 6rem); }
+    h2 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3.25rem); }
+    h3 { margin: 1.5rem 0 0.5rem; font-size: 1.5rem; }
+    p { margin: 0 0 1.25rem; }
+    .project-intro { padding-bottom: 3rem; border-bottom: 1px solid #e5e5e5; }
+    .project-intro > p:not(.eyebrow) { max-width: 760px; margin-top: 1rem; font-size: 1.1rem; }
+    .project-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 3rem; }
+    .project-meta h2 { margin-bottom: 0.65rem; font-family: Arial, Helvetica, sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .project-meta p { margin: 0; font-size: 0.95rem; }
+    .case-section { margin-top: clamp(3.5rem, 8vw, 6rem); }
+    .case-section > p { max-width: 780px; }
+    figure { margin: 2rem 0; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 0.6rem; color: #666; font-size: 0.85rem; }
+    .image-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+    .opportunities { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+    .opportunities li { padding: 0.65rem 0.9rem; background: #f4f4f2; color: #222; }
+    blockquote { margin: 2rem 0; padding: 1rem 1.5rem; border-left: 3px solid #333; font-family: Times, "Times New Roman", serif; font-size: clamp(1.25rem, 2.5vw, 1.7rem); line-height: 1.4; }
+    .outcome { padding-top: 2rem; border-top: 1px solid #e5e5e5; }
+    .impact { margin: 2rem 0; padding: 1.5rem 0; border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5; }
+    .impact strong { display: block; color: #171717; font-family: Times, "Times New Roman", serif; font-size: clamp(3rem, 8vw, 5rem); font-weight: 400; line-height: 1; }
+    .impact span { display: block; margin-top: 0.75rem; color: #555; }
+
+    @media (max-width: 650px) {
+      .site-header { padding-inline: 1rem; }
+      .main-nav { gap: 0.75rem; }
+      .main-nav a { font-size: 0.95rem; }
+      .social-links { gap: 0.75rem; }
+      .social-links img { width: 18px; height: 18px; }
+      main { width: min(100% - 2rem, 900px); margin-top: 3.5rem; }
+      .project-meta { grid-template-columns: 1fr; gap: 1.25rem; }
+      .image-pair { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 380px) {
+      .site-header { column-gap: 0.5rem; }
+      .main-nav { gap: 0.5rem; }
+      .main-nav a { font-size: 0.875rem; }
+      .social-links { gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About me</a>
+      </nav>
+    </div>
+    <a class="logo" href="https://uxdan.com" aria-label="uxdan.com"><img src="assets/uxddan@2x.png" alt="UXD Dan logo"></a>
+    <div class="header-right">
+      <nav class="social-links" aria-label="Social media">
+        <a href="https://www.linkedin.com/in/uxddan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="assets/linkedin.svg" alt=""></a>
+        <a href="https://www.instagram.com/dannyboy414" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/instagram.svg" alt=""></a>
+        <a href="https://github.com/dannyboy414" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="assets/github.svg" alt=""></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-intro">
+      <p class="eyebrow">Sam’s Club · Express Returns</p>
+      <h1>Re-envisioning returns and creating self returns</h1>
+      <p>Express Returns is critical to Sam’s Club’s success. When a purchase is not the right fit, members should be able to return it quickly. Research found that long waits and slow return transactions were among the reasons members dropped their membership. Our key objective was to remove the point-of-sale system from the process and make returns easier for associates and members.</p>
+      <div class="project-meta">
+        <div><h2>Method</h2><p>Qualitative and quantitative research, workshops, competitive analysis, user journey, site map, whiteboarding, prototyping, and user testing</p></div>
+        <div><h2>Duration</h2><p>7 months, revision 2.0–3.04 months, self-checkout</p></div>
+        <div><h2>Team</h2><p>Two senior designers, content strategist, product manager, and engineering staff</p></div>
+      </div>
+    </header>
+
+    <section class="case-section">
+      <h2>Initial findings</h2>
+      <p>After reviewing the current product and analytics, I saw a significant drop in adoption: usage had fallen from 78% at launch to an average of 54% across stores. We needed to understand why.</p>
+      <ul class="opportunities">
+        <li>Returns waited in queue for over 10 minutes on average.</li>
+        <li>Legacy POS transactions took about 7 minutes.</li>
+        <li>Express Returns transactions took about 1 minute.</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>Research in the clubs</h2>
+      <p>My team visited Sam’s Club locations to gather feedback and observe return transactions. Associates told us Express Returns did not work like the POS system. The app had bugs, so they often had to switch back to the POS to finish a transaction.</p>
+      <figure><img src="assets/samsreturn/1 research.png" alt="Research and observations from Sam’s Club returns"></figure>
+      <h3>What associates told us</h3>
+      <blockquote>“It’s only good for simple transactions. It’s like double the work, when it doesn’t… There’s too many bugs.”</blockquote>
+      <blockquote>“I don’t like the app. I rather use POS. It’s too slow to add items and it makes mistakes. App stops in mid transactions.”</blockquote>
+      <blockquote>“I can’t do debit and cash transactions. I can’t issue out gift cards for returns (when CC isn’t available). It crashes, when it idles too long.”</blockquote>
+    </section>
+
+    <section class="case-section">
+      <h2>User journey</h2>
+      <figure><img src="assets/samsreturn/2 user journey.png" alt="User journey for the Express Returns experience"></figure>
+      <h3>Key opportunities</h3>
+      <ul class="opportunities">
+        <li>Fix bugs with idle states, item selection, other return reasons, and debit transactions.</li>
+        <li>Smooth out returns with multiple items.</li>
+        <li>Explain feature updates and fixes.</li>
+        <li>Add item search.</li>
+        <li>Collect feedback and complaints.</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>Design principles</h2>
+      <figure><img src="assets/samsreturn/3 design principles.png" alt="Design principles for the Express Returns experience"></figure>
+    </section>
+
+    <section class="case-section">
+      <h2>Bringing the team together</h2>
+      <p>As we documented bugs and created tickets, engineering valued the issues we surfaced but felt the process exposed gaps in the team. Collaboration became more difficult. We needed to rebuild trust and find a better way to work together.</p>
+      <figure><img src="assets/samsreturn/4 team.png" alt="Sam’s Club project team collaboration"></figure>
+      <p>At my recommendation, we visited the engineering team and ran a modified team-building and design workshop. We discussed how we worked well together, where we could improve, and how we could communicate a shared vision. The team left feeling more connected and ready to collaborate. We agreed on regular visits with the core team so engineering could stay involved throughout the process.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Design goals</h2>
+      <p>We focused on bringing Express Returns closer to POS parity. First, make selecting multiple items feel natural. Second, add a feedback system so we could keep learning. Third, build useful enhancements such as item search.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Sitemap</h2>
+      <p>I reviewed the existing sitemap and explored how multiple selection could work alongside item lookup and other features, including price adjustments and Code 2/3 items that do not appear in history. I also compared the flow with the POS experience.</p>
+      <figure><img src="assets/samsreturn/5 site map.png" alt="Express Returns sitemap"></figure>
+    </section>
+
+    <section class="case-section">
+      <h2>Whiteboarding the flow</h2>
+      <p>Finding the right way to select multiple receipt items took several whiteboarding sessions. The flow had important system impacts, especially around errors and edge cases, so we worked through those scenarios together.</p>
+      <figure><img src="assets/samsreturn/6 whiteboard.png" alt="Whiteboard exploration for multi-item returns"></figure>
+    </section>
+
+    <section class="case-section">
+      <h2>Design iterations</h2>
+      <p>We made incremental changes to help associates select and scan receipt items or look up an item more quickly.</p>
+      <figure><img src="assets/samsreturn/7 design update1.png" alt="Express Returns design update one"></figure>
+      <p>I created an item lookup feature for products with missing labels or hard-to-read barcodes.</p>
+      <figure><img src="assets/samsreturn/8 design update2.png" alt="Express Returns item lookup design"></figure>
+      <p>We iterated on adding multiple items, exploring how the original receipt summary could support selecting more than one item.</p>
+      <figure><img src="assets/samsreturn/9 design update3.png" alt="Express Returns multi-item selection design"></figure>
+      <p>This comparison shows the original approach for adding another item from the return summary.</p>
+      <figure><img src="assets/samsreturn/10 design update4.png" alt="Original return summary design for adding another item"></figure>
+    </section>
+
+    <section class="case-section">
+      <h2>User testing</h2>
+      <p>We tested several design directions, iterating quickly based on associate feedback and bringing associates back in when we needed to validate a solution.</p>
+      <figure><img src="assets/samsreturn/11 user feedback.png" alt="Associate feedback during Express Returns testing"></figure>
+    </section>
+
+    <section class="case-section">
+      <h2>Feedback in the product</h2>
+      <p>We added the global feedback service to the app. Feedback appeared in a Slack channel where the team could monitor bugs and feature issues.</p>
+      <figure><img src="assets/samsreturn/12 feedback.png" alt="Feedback service in the Express Returns app"></figure>
+    </section>
+
+    <section class="case-section outcome">
+      <h2>Outcome</h2>
+      <p>A service only succeeds when people trust and adopt it. Associates needed a reliable tool that met their expectations. As we improved the experience, usage began to shift toward the tool they needed, allowing Sam’s Club to start phasing out legacy POS devices in stores. Faster transactions reduced customer wait times and supported labor savings, fewer legacy devices, and member retention.</p>
+      <div class="impact"><strong>$15M</strong><span>Estimated savings for Sam’s Club</span></div>
+      <figure><img src="assets/samsreturn/13 outcome.png" alt="Express Returns project outcome"></figure>
+    </section>
+  </main>
+</body>
+</html>
