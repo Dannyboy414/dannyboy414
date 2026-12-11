@@ -83,6 +83,20 @@
     .contact-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; margin-top: 2rem; }
     .contact-links a { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 700; }
     .contact-links img { display: block; width: 20px; height: 20px; object-fit: contain; }
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: min(100% - 3rem, 1120px);
+      margin: 0 auto;
+      padding: 1.5rem 0 2.5rem;
+      border-top: 1px solid #f0f0f0;
+      color: #c4c4c4;
+      font-size: 0.82rem;
+    }
+    .timezone { display: flex; align-items: baseline; gap: 0.65rem; }
+    .timezone-label { color: #d0d0d0; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; }
 
     @media (max-width: 600px) {
       .site-header { padding-inline: 1rem; }
@@ -93,6 +107,7 @@
       main { width: min(100% - 2rem, 760px); margin-top: 3.5rem; }
       .intro-hero { grid-template-columns: 1fr; gap: 1.5rem; }
       .hero-image { width: 50%; margin-inline: auto; }
+      .site-footer { width: min(100% - 2rem, 1120px); align-items: flex-start; flex-direction: column; gap: 0.5rem; }
     }
 
     @media (max-width: 380px) {
@@ -162,5 +177,26 @@
       </div>
     </section>
   </main>
+  <footer class="site-footer">
+    <span>Daniel Kim 2027</span>
+    <div class="timezone"><span class="timezone-label">Time zone</span><time id="pacific-time">PST 00:00:00</time></div>
+  </footer>
+  <script>
+    const pacificClock = document.querySelector('#pacific-time');
+    const pacificTimeFormatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'America/Los_Angeles',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23'
+    });
+
+    function updatePacificClock() {
+      pacificClock.textContent = `PST ${pacificTimeFormatter.format(new Date())}`;
+    }
+
+    updatePacificClock();
+    setInterval(updatePacificClock, 1000);
+  </script>
 </body>
 </html>
