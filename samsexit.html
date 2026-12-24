@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Daniel's Sam’s Club exit and shrink case study, exploring a faster, more reassuring way for members to pay for missed items.">
+  <title>Sam’s Club Exit and Shrink — Daniel</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #333; font-family: Arial, Helvetica, sans-serif; line-height: 1.7; }
+    .site-header { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 1rem; width: 100%; padding: 1.25rem clamp(1.25rem, 5vw, 4rem); }
+    .header-left { grid-column: 1; grid-row: 1; justify-self: start; }
+    .logo { grid-column: 2; grid-row: 1; }
+    .header-right { grid-column: 3; grid-row: 1; justify-self: end; }
+    .main-nav, .social-links { display: flex; align-items: center; }
+    .main-nav { gap: clamp(1.25rem, 3vw, 2rem); }
+    .social-links { gap: 1.25rem; }
+    .logo img { display: block; width: 28px; height: 28px; object-fit: contain; }
+    .main-nav a { color: #333333; font-family: Times, "Times New Roman", serif; font-size: 1.125rem; text-decoration: none; }
+    .main-nav a.is-active { color: #000; font-weight: 700; }
+    .social-links a { display: inline-flex; color: #333; }
+    .social-links a:hover, .social-links a:focus-visible { opacity: 0.65; }
+    .social-links img { display: block; width: 20px; height: 20px; }
+
+    main { width: min(100% - 3rem, 900px); margin: clamp(3rem, 8vw, 7rem) auto 6rem; }
+    .eyebrow { margin: 0 0 0.75rem; color: #666; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    h1, h2, h3 { color: #171717; font-family: Times, "Times New Roman", serif; font-weight: 400; line-height: 1.15; }
+    h1 { margin: 0; font-size: clamp(3rem, 8vw, 6rem); }
+    h2 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3.25rem); }
+    h3 { margin: 1.5rem 0 0.5rem; font-size: 1.5rem; }
+    p { margin: 0 0 1.25rem; }
+    .project-intro { padding-bottom: 3rem; border-bottom: 1px solid #e5e5e5; }
+    .project-intro > p:not(.eyebrow) { max-width: 760px; margin-top: 1rem; font-size: 1.1rem; }
+    .case-section { margin-top: clamp(3.5rem, 8vw, 6rem); }
+    .case-section > p, .case-section > ul { max-width: 760px; }
+    figure { margin: 2rem 0; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 0.6rem; color: #666; font-size: 0.85rem; }
+    .payment-example { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; gap: 1.5rem; margin-top: 3rem; }
+    .payment-example h3 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); }
+    .payment-example figure { width: 60%; margin: 0; justify-self: center; }
+    .insight { margin: 2rem 0; padding: 1.5rem 0; border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5; }
+    .insight h2 { max-width: 800px; margin: 0; }
+    .role-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 2rem; }
+    .role-image { width: 50%; margin: 0; justify-self: center; }
+    .opportunity-image { width: 80%; margin: 0; justify-self: center; }
+    .research-image { width: 60%; margin: 2rem auto; }
+    .more-research-image { width: 60%; margin: 2rem auto; }
+    .involvement-image { width: 60%; margin: 2rem auto; }
+    .team-image { width: 80%; margin: 2rem auto; }
+    .iterations-image { width: 80%; margin: 2rem auto; }
+    @media (max-width: 650px) {
+      .site-header { padding-inline: 1rem; }
+      .main-nav { gap: 0.75rem; }
+      .main-nav a { font-size: 0.95rem; }
+      .social-links { gap: 0.75rem; }
+      .social-links img { width: 18px; height: 18px; }
+      main { width: min(100% - 2rem, 900px); margin-top: 3.5rem; }
+      .role-layout { grid-template-columns: 1fr; gap: 1rem; }
+      .payment-example { grid-template-columns: 1fr; gap: 1rem; }
+    }
+    @media (max-width: 380px) {
+      .site-header { column-gap: 0.5rem; }
+      .main-nav { gap: 0.5rem; }
+      .main-nav a { font-size: 0.875rem; }
+      .social-links { gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About me</a>
+      </nav>
+    </div>
+    <a class="logo" href="https://uxddan.com/index.html" aria-label="uxddan.com"><img src="assets/uxddan@2x.png" alt="UXD Dan logo"></a>
+    <div class="header-right">
+      <nav class="social-links" aria-label="Social media">
+        <a href="https://www.linkedin.com/in/uxddan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="assets/linkedin.svg" alt=""></a>
+        <a href="https://www.instagram.com/dannyboy414" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/instagram.svg" alt=""></a>
+        <a href="https://github.com/dannyboy414" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="assets/github.svg" alt=""></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <header class="project-intro">
+      <p class="eyebrow">Sam’s Club · Exit and shrink</p>
+      <h1>A $156.5 million opportunity</h1>
+      <p>Every year, Sam’s Club loses $156.5 million to shrink. Across its clubs worldwide, the cost adds up. We wanted to tackle theft and make the experience easier for everyone when an item is missed. For a member, the experience starts when an unpaid item is found at the exit.</p>
+    </header>
+
+    <section class="case-section">
+      <h2>My role</h2>
+      <div class="role-layout">
+        <div>
+          <h3>Consultant</h3>
+          <p>Drawing on my previous experience, I shared knowledge of the associate app and helped the team understand its existing workflows.</p>
+          <h3>Designer on the consumer app</h3>
+          <p>As a mobile team designer, I worked on account, membership card, exit payment, global navigation, onboarding, and service features.</p>
+        </div>
+        <figure class="role-image"><img src="assets/samsexit/1 role.png" alt="My role across the associate and consumer experiences"></figure>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="role-layout">
+        <div>
+          <h2>Opportunity</h2>
+          <p>Scan &amp; Go’s computer vision exit was designed to find shrink quickly, so members would spend less time with an associate marking receipts at the club exit.</p>
+          <p>This created an opportunity for Scan &amp; Go repurchase. When the system found a missed item, we needed a simple path to payment that felt smooth and reassuring for members.</p>
+        </div>
+        <figure class="opportunity-image"><img src="assets/samsexit/2 opportunity.png" alt="Scan &amp; Go exit and repurchase opportunity"></figure>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>How I got involved</h2>
+      <p>This was my second time at Sam’s Club. In 2018, I had been the designer for Receipt Check, an exit focused product.</p>
+      <figure class="involvement-image"><img src="assets/samsexit/3 how involved.png" alt="Earlier Receipt Check experience"></figure>
+      <p>The next designer continued improving it, but by then it was a maintenance product. The team needed a major update. In 2019, we had explored machine learning and computer vision as ideas. Now we had a chance to put them into practice.</p>
+      <figure class="team-image"><img src="assets/samsexit/4 build together.png" alt="Team exploration of the next exit experience"></figure>
+    </section>
+
+    <section class="case-section">
+      <h2>Research</h2>
+      <figure class="research-image"><img src="assets/samsexit/5 research.png" alt="Research comparing exit experiences by checkout method"></figure>
+      <p>Having an unpaid item identified at the exit can be an unpleasant experience. We looked at how the process differed across checkout methods.</p>
+      <ul>
+        <li>Members using POS could feel frustrated when a cashier overlooked an item. Self Checkout and Mobile users could feel embarrassed.</li>
+        <li>POS and Self Checkout users had to return to checkout to pay or leave the item at the exit.</li>
+        <li>Scan &amp; Go users could pay for the item in Scan &amp; Go.</li>
+        <li>Exit greeters sometimes checked for double scans when members had paid for more items than they purchased.</li>
+        <li>When an overpayment was found, greeters directed members to the member service desk.</li>
+      </ul>
+      <p>We also saw an opportunity for exit greeters to process a refund on the spot or revoke a Scan &amp; Go transaction.</p>
+    </section>
+
+    <section class="case-section">
+      <h2>Getting more research</h2>
+      <p>I spent hours listening to members as they left Sam’s Club and reacted to finding a missed item. Their priorities were clear. They wanted to pay quickly and get on with their day.</p>
+      <p>Once the item was paid for, the question of fault usually ended there. Members felt relieved when they could walk out.</p>
+      <figure class="more-research-image"><img src="assets/samsexit/6 more research.png" alt="Research into member reactions at the exit"></figure>
+      <p>The team began with the associate’s digital experience, establishing how associates would engage members when they found a missed item. Bringing members into the flow took care because a small mistake could damage trust and put their membership at risk.</p>
+      <p>We wanted <strong>members to feel assured</strong> when paying for an item. The member would stay in control of the payment.</p>
+    </section>
+
+    <section class="case-section insight">
+      <p class="eyebrow">Insight</p>
+      <h2>How might we make things turn right as quickly as possible for our members?</h2>
+    </section>
+
+    <section class="case-section">
+      <h2>Design exploration</h2>
+      <h3>Payment review</h3>
+      <p>We explored dozens of designs to find a simple payment experience and understand how members would react.</p>
+      <figure><img src="assets/samsexit/7 receipt check.png" alt="Payment review design exploration"></figure>
+      <h3>Payment confirmation</h3>
+      <figure><img src="assets/samsexit/8 ass vs con.png" alt="Associate and consumer payment confirmation exploration"></figure>
+      <h3>Payment iterations</h3>
+      <p>We refined the payment flow through multiple iterations.</p>
+      <figure class="iterations-image"><img src="assets/samsexit/9 iternations.png" alt="Iterations of the payment experience"></figure>
+      <div class="payment-example">
+        <h3>Just Pay</h3>
+        <figure><img src="assets/samsexit/10 justpay.gif" alt="Just Pay payment flow animation"></figure>
+      </div>
+      <div class="payment-example">
+        <h3>Review &amp; Pay</h3>
+        <figure><img src="assets/samsexit/11 reviewpay.gif" alt="Review and Pay payment flow animation"></figure>
+      </div>
+    </section>
+    <section class="case-section">
+      <h2>89 CSAT</h2>
+      <p><strong>12 weeks</strong> after the launch of Exit payment, the majority of customers who completed the <strong>OpinionLab survey</strong> at the end of the experience rated it positively.</p>
+      <p>Members shared the following in their comments.</p>
+      <ul>
+        <li>Some wished the technology could scan everything for them.</li>
+        <li>They found the process very fast.</li>
+        <li>They were highly satisfied with payment.</li>
+        <li>No one voiced a negative opinion of the payment itself. Negative comments focused on how the missed item was discovered, whether the mistake came from the member or an associate.</li>
+      </ul>
+    </section>
+
+    <section class="case-section">
+      <h2>Takeaway</h2>
+      <p>Sam’s Club launched Exit missed items in December 2024 and received excellent marks from members.</p>
+      <p>Shrink is a sensitive topic. We wanted members to feel positive about a quick and reassuring experience. Through repeated design explorations and member feedback, we built a payment flow that met their needs.</p>
+      <p>The work represented a potential $156.5 million in savings and a meaningful improvement to the member experience for Sam’s Club and Walmart.</p>
+    </section>
+  </main>
+</body>
+</html>
